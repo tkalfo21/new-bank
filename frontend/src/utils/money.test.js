@@ -36,4 +36,13 @@ describe('Geldbeträge und Bank-API-Einheiten', () => {
   it('zeigt negative Salden als CHF an', () => {
     expect(formatCHF(-30000000)).toContain('300.00');
   });
+  it('akzeptiert Leerzeichen um einen gültigen CHF-Betrag', () => {
+    expect(francsToInternal('  10.50  ')).toBe(1050000);
+  });
+  it('erkennt 1 Rappen korrekt', () => {
+    expect(francsToInternal('0.01')).toBe(1000);
+  });
+  it('weist nichtnumerische Eingaben zurück', () => {
+    expect(() => francsToInternal('abc')).toThrow('Bitte einen CHF-Betrag');
+  });
 });
